@@ -13,27 +13,18 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="nav split">
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"></button>
     <nav aria-label="Main sections" id="navL"></nav>
     <a class="brand" href="#top" id="brand"></a>
     <nav aria-label="More sections" id="navR"></nav>
-    <!-- From Uiverse.io by mobinkakei - https://uiverse.io/mobinkakei/strong-lizard-79
-   MIT License, Copyright (c) Benjamin Réthoré - https://codepen.io/bnthor/pen/WQBNxO, mobinkakei (Mobeen) -->
+    <!-- From Uiverse.io by sabin-koju - https://uiverse.io/sabin-koju/spicy-robin-42
+   MIT License, Copyright (c) sabin-koju (Sabin ) -->
     <div class="tg-wrap">
-      <input class="tg-input" id="tg" type="checkbox" aria-label="Dark mode">
-      <label class="tg" for="tg">
-        <span class="tg__handler">
-          <span class="tg-crater tg-crater--1"></span>
-          <span class="tg-crater tg-crater--2"></span>
-          <span class="tg-crater tg-crater--3"></span>
-        </span>
-        <span class="tg-star tg-star--1"></span>
-        <span class="tg-star tg-star--2"></span>
-        <span class="tg-star tg-star--3"></span>
-        <span class="tg-star tg-star--4"></span>
-        <span class="tg-star tg-star--5"></span>
-        <span class="tg-star tg-star--6"></span>
-      </label>
+      <div class="sw">
+        <input role="switch" type="checkbox" class="sw-input" id="tg" aria-label="Dark mode" title="Dark mode">
+      </div>
     </div>
+    <nav class="menu" id="menu" aria-label="Menu" hidden></nav>
   </header>
   <main id="main"><div id="top"></div></main>
   <footer><p id="foot"></p></footer>

@@ -21,7 +21,7 @@ h2{font-size:1.5rem;margin:0 0 24px}
 .hero .role{color:var(--accent);font-weight:600;font-size:1.15rem;margin:0 0 14px}
 .hero .lead{color:var(--muted);margin:0;max-width:30em}
 .hero figure{margin:0;position:relative;z-index:0}
-.hero figure::before{content:"";position:absolute;inset:-90px -70px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse closest-side,color-mix(in srgb,var(--accent) 30%,transparent),color-mix(in srgb,var(--accent) 10%,transparent) 55%,transparent)}
+.hero figure::before{content:"";position:absolute;inset:-90px -20px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse closest-side,color-mix(in srgb,var(--accent) 30%,transparent),color-mix(in srgb,var(--accent) 10%,transparent) 55%,transparent)}
 .hero svg{display:block;width:100%;height:auto}
 .d-body{fill:#1b1c1f;stroke:#f1f1f1;stroke-width:2}.d-glass{fill:#0c0d10;stroke:#f1f1f1;stroke-width:2}
 .d-line{fill:none;stroke:#f1f1f1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.d-faint{opacity:.5}
@@ -88,9 +88,9 @@ section .intro{text-align:center;color:var(--muted);max-width:38em;margin:-8px a
 }
 
 /* What I Do hover, after stefan.ph: the title (and icon) light up in the accent color */
-.do-item h3,.do-ico svg{transition:color .4s ease,transform .4s ease}
+.do-item h3,.do-ico svg{transition:color .25s ease,transform .25s ease}
 .do-item:hover h3,.do-item:hover .do-ico svg{color:var(--accent)}
-.do-item:hover .do-ico svg{transform:translateY(-6px)}
+.do-item:hover .do-ico svg{transform:translateY(-3px)}
 @media (prefers-reduced-motion:reduce){.do-item:hover .do-ico svg{transform:none}}
 
 /* Reveal on scroll, like stefan.ph: sections fade in as they come into view */
@@ -120,13 +120,6 @@ section .intro{text-align:center;color:var(--muted);max-width:38em;margin:-8px a
 .entry{padding:16px 20px;border-top:1px solid var(--border)}.entry h3{margin:0 0 4px;font-size:1.1rem}.entry p{margin:0 0 6px;color:var(--muted);font-size:.95rem}
 .entry .tags{margin:8px 0 10px}.soon{margin:0;padding:16px 20px;border-top:1px solid var(--border);color:var(--muted);font-size:.95rem}
 
-/* From Uiverse.io by mobinkakei - https://uiverse.io/mobinkakei/strong-lizard-79
-   MIT License, Copyright (c) Benjamin Réthoré - https://codepen.io/bnthor/pen/WQBNxO, mobinkakei (Mobeen)
-   Day/night switch. Class names prefixed "tg" to avoid clashes; shrunk to fit the nav; AM/PM labels left out. */
-.tg-wrap .tg-input{position:absolute;opacity:0;width:0;height:0;margin:0;pointer-events:none} .tg {   cursor: pointer; display: inline-block; position: relative; width: 90px; height: 50px; background-color: #83d8ff; border-radius: 84px; transition: background-color 200ms cubic-bezier(0.445, 0.05, 0.55, 0.95);} .tg__handler {   display: inline-block; position: relative; z-index: 1; top: 3px; left: 3px; width: 44px; height: 44px; background-color: #ffcf96; border-radius: 50px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); transition: all 400ms cubic-bezier(0.68, -0.55, 0.265, 1.55); transform: rotate(-45deg);} .tg__handler .tg-crater {   position: absolute; background-color: #e8cda5; opacity: 0; transition: opacity 200ms ease-in-out; border-radius: 100%;} .tg__handler .tg-crater--1 { top: 18px; left: 10px; width: 4px; height: 4px;} .tg__handler .tg-crater--2 { top: 28px; left: 22px; width: 6px; height: 6px;} .tg__handler .tg-crater--3 { top: 10px; left: 25px; width: 8px; height: 8px;} .tg-star {   position: absolute; background-color: #fff; transition: all 300ms cubic-bezier(0.445, 0.05, 0.55, 0.95); border-radius: 50%;} .tg-star--1 { top: 10px; left: 35px; z-index: 0; width: 30px; height: 3px;} .tg-star--2 { top: 18px; left: 28px; z-index: 1; width: 30px; height: 3px;} .tg-star--3 { top: 27px; left: 40px; z-index: 0; width: 30px; height: 3px;} .tg-star--4, .tg-star--5, .tg-star--6 {   opacity: 0; transition: all 300ms 0 cubic-bezier(0.445, 0.05, 0.55, 0.95);} .tg-star--4 { top: 16px; left: 11px; z-index: 0; width: 2px; height: 2px; transform: translate3d(3px, 0, 0);} .tg-star--5 { top: 32px; left: 17px; z-index: 0; width: 3px; height: 3px; transform: translate3d(3px, 0, 0);} .tg-star--6 { top: 36px; left: 28px; z-index: 0; width: 2px; height: 2px; transform: translate3d(3px, 0, 0);} .tg-input:checked + .tg { background-color: #749dd6;} .tg-input:checked + .tg .tg__handler { background-color: #ffe5b5; transform: translate3d(40px, 0, 0) rotate(0);} .tg-input:checked + .tg .tg__handler .tg-crater { opacity: 1;} .tg-input:checked + .tg .tg-star--1 { width: 2px; height: 2px;} .tg-input:checked + .tg .tg-star--2 { width: 4px; height: 4px; transform: translate3d(-5px, 0, 0);} .tg-input:checked + .tg .tg-star--3 { width: 2px; height: 2px; transform: translate3d(-7px, 0, 0);} .tg-input:checked + .tg .tg-star--4, .tg-input:checked + .tg .tg-star--5, .tg-input:checked + .tg .tg-star--6 { opacity: 1; transform: translate3d(0, 0, 0);} .tg-input:checked + .tg .tg-star--4 { transition: all 300ms 200ms cubic-bezier(0.445, 0.05, 0.55, 0.95);} .tg-input:checked + .tg .tg-star--5 { transition: all 300ms 300ms cubic-bezier(0.445, 0.05, 0.55, 0.95);} .tg-input:checked + .tg .tg-star--6 { transition: all 300ms 400ms cubic-bezier(0.445, 0.05, 0.55, 0.95);} 
-.tg{zoom:.62}
-.tg-input:focus-visible + .tg{outline:3px solid var(--accent);outline-offset:4px}
-@media (prefers-reduced-motion:reduce){.tg,.tg__handler,.tg-star,.tg-crater{transition:none!important}}
 
 /* What I Do: 4 per row on wide screens, 2 on small laptops/tablets, 1 on phones and narrow windows (Field Notes tiles keep their own layout) */
 @media (max-width:900px){.do{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -144,3 +137,49 @@ section .intro{text-align:center;color:var(--muted);max-width:38em;margin:-8px a
 .do-flex .do-item{flex:0 0 calc((100% - 66px) / 4);min-width:0}
 @media (max-width:900px){.do-flex .do-item{flex-basis:calc((100% - 22px) / 2)}}
 @media (max-width:768px){.do-flex .do-item{flex-basis:100%}}
+
+/* Phone layout polish */
+@media (max-width:760px){
+  .nav.split{column-gap:2px;row-gap:0;padding-top:8px;padding-bottom:6px}
+  .nav.split #navL a,.nav.split #navR a{padding:5px 8px;font-size:.92rem}
+  .do-flex{gap:4px}
+  .do-flex .do-item{padding:18px 12px 14px}
+  .big-mail{font-size:clamp(1.05rem,5vw,2.6rem);letter-spacing:.07em}
+}
+
+/* Menu button and dropdown for small screens (like stefan.ph). The name stays centered at every width. */
+.menu-btn{display:none;background:none;border:0;color:var(--text);padding:6px;cursor:pointer;border-radius:8px;line-height:0}
+.menu-btn svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.menu-btn:hover{color:var(--accent)}.menu-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.menu{display:none}
+@media (max-width:760px){
+  .nav.split{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"menu brand toggle";align-items:center;column-gap:8px;row-gap:0;flex-wrap:nowrap;padding:8px 16px}
+  .nav.split::after{content:none;display:none}
+  .nav.split #navL,.nav.split #navR{display:none}
+  .nav.split .menu-btn{display:inline-flex;grid-area:menu;justify-self:start}
+  .nav.split .brand{grid-area:brand;order:0;margin:0;font-size:1.9rem;text-align:center}
+  .nav.split .tg-wrap{grid-area:toggle;justify-self:end;order:0;position:static;transform:none}
+  .menu{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;padding:6px 20px 18px;background:var(--bg);border-bottom:1px solid var(--border);box-shadow:0 14px 24px rgba(0,0,0,.14);text-align:center;overflow:visible}
+  .menu[hidden]{display:none}
+  .menu a{padding:14px 10px;font-size:1.1rem;color:var(--text);text-decoration:none;border-radius:8px}
+  .menu a:hover,.menu a:focus-visible{color:var(--accent)}
+}
+
+/* From Uiverse.io by sabin-koju - https://uiverse.io/sabin-koju/spicy-robin-42
+   MIT License, Copyright (c) sabin-koju (Sabin )
+   Adapted: classes prefixed "sw", green replaced by the site's orange accent, reduced-motion support added. */
+.sw{display:inline-flex;align-items:center}
+.sw .sw-input{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;box-shadow:inset 0 0 0 1px #c9c9c9;background-color:#dadada;width:3rem;min-width:3rem;padding:.125rem;border-radius:3rem;cursor:pointer;margin:0;transition:background-color .75s ease,box-shadow .35s ease-in}
+.sw .sw-input:before{position:relative;content:"";display:inline-block;border-radius:1rem;height:1.5rem;width:1.5rem;box-shadow:0 0 3px rgba(0,0,0,.32);background-color:#ffffff;border:1px solid rgba(0,0,0,0);transition:all .35s cubic-bezier(.175,.885,.32,1.175)}
+.sw .sw-input:active:not(:disabled):before{width:1.75rem}
+.sw .sw-input:hover:not(:disabled){box-shadow:inset 0 0 0 1rem #c9c9c9}
+.sw .sw-input:focus,.sw .sw-input:focus-within{box-shadow:0 0 0 .125rem var(--accent);outline:none}
+.sw .sw-input:focus:before,.sw .sw-input:focus-within:before{box-shadow:0 0 4px 1px rgba(0,0,0,.4)}
+.sw .sw-input:checked{background-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.sw .sw-input:checked:before{transform:translate3d(calc(100% - .5rem),0,0)}
+.sw .sw-input:checked:active:not(:disabled):before{margin-left:-.5rem}
+.sw .sw-input:checked:hover:not(:disabled){box-shadow:inset 0 0 0 1rem color-mix(in srgb,var(--accent) 78%,black)}
+.sw .sw-input:checked:focus,.sw .sw-input:checked:focus-within{box-shadow:0 0 0 .125rem var(--accent)}
+.sw .sw-input:disabled{pointer-events:none;cursor:not-allowed;opacity:.5;user-select:none}
+.sw .sw-input:disabled:before{background-color:#f8f8f8}
+@media (prefers-reduced-motion:reduce){.sw .sw-input,.sw .sw-input:before{transition:none}}
