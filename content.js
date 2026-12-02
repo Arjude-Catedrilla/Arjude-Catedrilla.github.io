@@ -5,7 +5,7 @@ const CONTENT = {
   name: "Arjude Catedrilla",
   greeting: "Hi, I’m Arjude",
   title: "IT Professional, Gamer, Illustrated Fiction Lover",
-  //tagline: "I look after networks, computers, and CCTV for work, and I game on my Steam Deck for fun.",
+  tagline: "I look after networks, computers, and CCTV for work, and I game on my Steam Deck for fun.",
   location: "Aklan, Philippines",
 
   // Steam Deck screen shows these, shuffled. Use 16:10 images (about 960x600), JPG or PNG.
@@ -15,8 +15,8 @@ const CONTENT = {
       { src: "images/games/placeholder-1.jpg" },
       { src: "images/games/placeholder-2.jpg" },
       { src: "images/games/placeholder-3.jpg" },
-      { src: "images/games/placeholder-4.jpg" }, 
-      { src: "images/games/placeholder-5.jpg" }
+      { src: "images/games/placeholder-4.jpg" },
+      { src: "images/games/placeholder-5.jpg" },
     ]
   },
 
@@ -75,8 +75,9 @@ const CONTENT = {
   certifications: [],
   // { name: "CompTIA A+", issuer: "CompTIA", year: "2026" }
 
-  // Optional photo for About (square works best). Example: { src: "images/me.jpg", alt: "Arjude" }
-  aboutImage: { src: "", alt: "" },
+  // Your photo for the About section. Square, about 600x600, JPG under 100 KB, saved in the images folder.
+  // Fill in the path to turn it on, for example: { src: "images/me.jpg", alt: "Arjude smiling at his desk" }
+  aboutImage: { src: "images/me.jpg", alt: "Arjude smiling at his desk" },
   about: [
     "Hello, Arjude C here! An IT enthusiast from the Philippines. I am a graduate of STI College with a degree in Information Technology.",
     "Away from work, I’m usually on my Steam Deck, or browsing the web for the latest tech news."

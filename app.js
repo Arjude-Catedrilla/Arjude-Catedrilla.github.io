@@ -125,10 +125,15 @@
 
   // About
   var ab = section("about", "About me", "About", "about");
-  if (C.aboutImage && C.aboutImage.src) { var im = el("img", "about-img"); im.src = safe(C.aboutImage.src); im.alt = C.aboutImage.alt || ""; im.width = 200; im.height = 200; im.loading = "lazy"; ab.appendChild(im); }
-  C.about.forEach(function (p) { ab.appendChild(el("p", "", p)); });
-  if (C.aboutLinkText && C.contact.linkedin) { var lp = el("p"); lp.appendChild(document.createTextNode(C.aboutLinkText)); lp.appendChild(link(C.aboutLinkLabel || "LinkedIn", C.contact.linkedin)); ab.appendChild(lp); }
-  
+  var abBody = el("div", "about-body"), abText = el("div", "about-text");
+  if (C.aboutImage && C.aboutImage.src) {
+    ab.classList.add("has-photo");
+    var fig = el("figure", "about-photo"), im = el("img"); im.src = safe(C.aboutImage.src); im.alt = C.aboutImage.alt || ""; im.width = 600; im.height = 600; im.loading = "lazy"; im.decoding = "async";
+    fig.appendChild(im); abBody.appendChild(fig);
+  }
+  C.about.forEach(function (p) { abText.appendChild(el("p", "", p)); });
+  if (C.aboutLinkText && C.contact.linkedin) { var lp = el("p"); lp.appendChild(document.createTextNode(C.aboutLinkText)); lp.appendChild(link(C.aboutLinkLabel || "LinkedIn", C.contact.linkedin)); abText.appendChild(lp); }
+  abBody.appendChild(abText); ab.appendChild(abBody);
 
   // Contact
   var ct = section("contact", "Say hello", "Contact", "contact");
