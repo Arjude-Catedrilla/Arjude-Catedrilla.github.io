@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Scripts must be separate files (inline scripts are blocked). A tool that needs the network, such as a speed test,
+       needs this policy relaxed for that page only. Tell me and I will set it up safely. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'">
+  <meta name="robots" content="noindex">
+  <title>Mini project name | Arjude</title>
+  <meta name="description" content="One-line description of this mini project.">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../projects/page.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="../index.html">← Arjude</a>
+    <nav aria-label="Main"><a href="../notes.html#mini">All mini projects</a></nav>
+  </header>
+  <main class="article">
+    <p class="meta">Mini project · Built with HTML, CSS and JavaScript</p>
+    <h1>Mini project name</h1>
+    <p>One or two sentences on what it does.</p>
+
+    <!-- Your tool goes here. Example: <div id="app"></div> -->
+    <div id="app"></div>
+
+    <h2>How it works</h2>
+    <p>A short explanation: what you built and what you learned.</p>
+
+    <p><a href="../notes.html#mini">← Back to mini projects</a></p>
+  </main>
+  <footer><p>© Arjude Catedrilla</p></footer>
+  <!-- <script src="your-tool.js"></script> -->
+</body>
+</html>

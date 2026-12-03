@@ -15,8 +15,7 @@ const CONTENT = {
       { src: "images/games/placeholder-1.jpg" },
       { src: "images/games/placeholder-2.jpg" },
       { src: "images/games/placeholder-3.jpg" },
-      { src: "images/games/placeholder-4.jpg" },
-      { src: "images/games/placeholder-5.jpg" },
+      { src: "images/games/placeholder-4.jpg" }
     ]
   },
 
@@ -45,8 +44,9 @@ const CONTENT = {
   // To add a guide: copy guides/_template.html, then add a line under the right topic's entries:
   //   { title: "Fix Steam Deck Wi-Fi Drops", summary: "One sentence.", tags: ["wifi"], link: "guides/steamdeck-wifi.html" }
   notes: {
+    searchAfter: 6,   // a search box appears in a section once it has this many entries
     title: "Field Notes",
-    intro: "What I’ve worked on, what it taught me, and guides for the games I play.",
+    intro: "What I’ve worked on, what it taught me, guides for the games I play, and small projects I build for fun.",
     tracks: [
       {
         id: "work", icon: "wrench", title: "Work & Lessons",
@@ -68,6 +68,20 @@ const CONTENT = {
           { name: "Computer", entries: [] },
           { name: "Mobile", entries: [] }
         ]
+      },
+      {
+        id: "mini", icon: "blocks", title: "Mini Projects",
+        teaser: "Small tools and experiments I build for fun.",
+        intro: "Little web tools and experiments I build for practice and for fun.",
+        // To add one: copy minis/_template.html, then add a line under entries, for example:
+        //   { title: "Calculator", summary: "A simple calculator that runs in your browser.", tags: ["JavaScript"], link: "minis/calculator.html" }
+        // Planned: speed test, calculator, clock (all under Tools).
+        // Topic names become filter buttons on the notes page. Add, rename, or remove topics freely.
+        topics: [
+          { name: "Tools", entries: [] },
+          { name: "Games", entries: [] },
+          { name: "Experiments", entries: [] }
+        ]
       }
     ]
   },
@@ -77,7 +91,7 @@ const CONTENT = {
 
   // Your photo for the About section. Square, about 600x600, JPG under 100 KB, saved in the images folder.
   // Fill in the path to turn it on, for example: { src: "images/me.jpg", alt: "Arjude smiling at his desk" }
-  aboutImage: { src: "images/me.jpg", alt: "Arjude smiling at his desk" },
+  aboutImage: { src: "", alt: "" },
   about: [
     "Hello, Arjude C here! An IT enthusiast from the Philippines. I am a graduate of STI College with a degree in Information Technology.",
     "Away from work, I’m usually on my Steam Deck, or browsing the web for the latest tech news."
