@@ -1,5 +1,6 @@
 (function () {
   var C = CONTENT, root = document.documentElement;
+  var P = (typeof PROFILE !== "undefined") ? PROFILE : {};
   root.classList.add("js");
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
   function safe(u) { return /^(https?:\/\/|mailto:|[\w\/.#-]+$)/i.test(u || "") ? u : ""; }
@@ -16,7 +17,7 @@
   }
 
   var main = document.getElementById("main"), navItems = [];
-  function section(id, title, label, cls) { var s = el("section", "reveal" + (cls ? " " + cls : "")); s.id = id; s.appendChild(el("h2", "", title)); main.appendChild(s); if (label) navItems.push([id, label]); return s; }
+  function section(id, title, label, cls) { var s = el("section", cls || ""); s.id = id; s.appendChild(el("h2", "sa sa-scale", title)); main.appendChild(s); if (label) navItems.push([id, label]); return s; }
 
   document.title = C.name + " | " + C.title.split(",")[0].trim();
   var brand = document.getElementById("brand"); brand.textContent = C.name.split(" ")[0]; brand.setAttribute("aria-label", C.name);
@@ -91,12 +92,12 @@
   var hero = el("section", "hero"), txt = el("div");
   txt.appendChild(el("h1", "", C.greeting)); txt.appendChild(el("p", "role", C.title)); txt.appendChild(el("p", "lead", C.tagline));
   hero.appendChild(txt);
-  if (C.deck) hero.appendChild(buildDeck(C.deck));
+  if (C.deck) hero.appendChild(buildDeck({ alt: C.deck.alt, games: (P.gameImages && P.gameImages.length) ? P.gameImages : C.deck.games }));
   main.appendChild(hero);
 
   // What I do
   var wd = section("do", "What I Do", "What I Do");
-  if (C.whatIDoIntro) wd.appendChild(el("p", "intro", C.whatIDoIntro));
+  if (C.whatIDoIntro) wd.appendChild(el("p", "intro sa sa-fade", C.whatIDoIntro));
   var ul = el("ul", "do do-flex");
   C.whatIDo.forEach(function (w) {
     var li = el("li", "do-item reveal"), ic = el("div", "do-ico"); li.style.transitionDelay = (ul.children.length % 4) * 90 + "ms";
@@ -107,7 +108,7 @@
 
   // Field Notes: two tiles that open the notes page
   var N = C.notes, nt = section("notes", N.title, N.title);
-  if (N.intro) nt.appendChild(el("p", "intro", N.intro));
+  if (N.intro) nt.appendChild(el("p", "intro sa sa-fade", N.intro));
   var nu = el("ul", "do two");
   N.tracks.forEach(function (t) {
     var li = el("li", "do-item reveal"); li.style.transitionDelay = nu.children.length * 90 + "ms";
@@ -125,10 +126,12 @@
 
   // About
   var ab = section("about", "About me", "About", "about");
-  var abBody = el("div", "about-body"), abText = el("div", "about-text");
-  if (C.aboutImage && C.aboutImage.src) {
+  var abBody = el("div", "about-body"), abText = el("div", "about-text sa sa-fade d1");
+  var ai = (P.aboutImage && P.aboutImage.src) ? P.aboutImage : C.aboutImage;
+  if (ai && ai.src) {
     ab.classList.add("has-photo");
-    var fig = el("figure", "about-photo"), im = el("img"); im.src = safe(C.aboutImage.src); im.alt = C.aboutImage.alt || ""; im.width = 600; im.height = 600; im.loading = "lazy"; im.decoding = "async";
+    var fig = el("figure", "about-photo sa sa-left"), im = el("img"); im.src = safe(ai.src); im.alt = ai.alt || ""; im.width = 600; im.height = 600; im.loading = "lazy"; im.decoding = "async";
+    im.onerror = function () { fig.remove(); ab.classList.remove("has-photo"); if (window.console) console.warn("About photo not found: " + ai.src + " (check the file name in profile.js)"); };
     fig.appendChild(im); abBody.appendChild(fig);
   }
   C.about.forEach(function (p) { abText.appendChild(el("p", "", p)); });
@@ -137,11 +140,11 @@
 
   // Contact
   var ct = section("contact", "Say hello", "Contact", "contact");
-  ct.appendChild(el("p", "sub", "Have a question or need help? Let me know."));
-  ct.appendChild(link(C.contact.email, "mailto:" + C.contact.email, "big-mail"));
+  ct.appendChild(el("p", "sub sa sa-fade", "Have a question or need help? Let me know."));
+  ct.appendChild(link(C.contact.email, "mailto:" + C.contact.email, "big-mail sa sa-fade d1"));
 
   // Fade sections in as they scroll into view
-  var items = document.querySelectorAll(".reveal");
+  var items = document.querySelectorAll(".reveal, .sa");
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.08, rootMargin: "0px 0px -5% 0px" });
     items.forEach(function (i) { io.observe(i); });
