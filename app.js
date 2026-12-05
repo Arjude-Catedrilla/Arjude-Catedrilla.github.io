@@ -65,35 +65,37 @@
     // screen
     var g = s("g", { "clip-path": "url(#scr)" }, svg);
     s("rect", { x: SX, y: SY, width: SW, height: SH, fill: "#06080c" }, g);
-    var slides = (D.games || []).map(function (x) { return s("image", { href: safe(x.src), x: SX, y: SY, width: SW, height: SH, preserveAspectRatio: "xMidYMid slice", "class": "slide" }, g); });
+    // Image strip, like stefan.ph's slider: one row of images that slides sideways, in order.
+    // The first image is repeated at the end so the loop is seamless.
+    var games = (D.games || []).slice();
+    if (D.shuffle) { for (var a = games.length - 1; a > 0; a--) { var b = Math.floor(Math.random() * (a + 1)), tmp = games[a]; games[a] = games[b]; games[b] = tmp; } }
+    var n = games.length, track = s("g", { "class": "track" }, g);
+    games.concat(n > 1 ? [games[0]] : []).forEach(function (x, k) { s("image", { href: safe(x.src), x: SX + k * SW, y: SY, width: SW, height: SH, preserveAspectRatio: "xMidYMid slice" }, track); });
     s("rect", { x: SX, y: SY, width: SW, height: SH, fill: "url(#sheen)" }, g);
-    s("rect", { x: SX, y: SY, width: SW, height: SH, rx: 3, "class": "d-line" }, svg);
-    if (slides.length) {
-      var cur = -1, timer = null;
-      var show = function () {
-        var n; do { n = Math.floor(Math.random() * slides.length); } while (slides.length > 1 && n === cur);
-        if (cur >= 0) {
-          var o = slides[cur]; o.classList.remove("on"); o.classList.add("out");   // old image slides out to the right
-          setTimeout(function () { o.classList.add("reset"); o.classList.remove("out"); o.getBoundingClientRect(); o.classList.remove("reset"); }, 1000);
-        }
-        slides[n].classList.add("on"); cur = n;                                    // new image slides in from the left
-      };
-      show();
-      if (slides.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        var start = function () { if (!timer) timer = setInterval(show, 3500); };
-        var stop = function () { clearInterval(timer); timer = null; };
-        start(); document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
-      }
+    if (n > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var idx = 0, timer = null, every = D.interval || 5000;
+      var snap = function () { track.classList.add("snap"); idx = 0; track.style.transform = "translateX(0px)"; requestAnimationFrame(function () { requestAnimationFrame(function () { track.classList.remove("snap"); }); }); };
+      var next = function () { idx++; track.style.transform = "translateX(" + (-idx * SW) + "px)"; if (idx === n) setTimeout(snap, 700); };
+      var start = function () { if (!timer) timer = setInterval(next, every); }, stop = function () { clearInterval(timer); timer = null; };
+      var onScreen = true, sync = function () { (onScreen && !document.hidden) ? start() : stop(); };
+      document.addEventListener("visibilitychange", sync);
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; sync(); }).observe(fig);
+      start();
     }
     return fig;
   }
 
-  // Hero
-  var hero = el("section", "hero"), txt = el("div");
-  txt.appendChild(el("h1", "", C.greeting)); txt.appendChild(el("p", "role", C.title)); txt.appendChild(el("p", "lead", C.tagline));
-  hero.appendChild(txt);
-  if (C.deck) hero.appendChild(buildDeck({ alt: C.deck.alt, games: (P.gameImages && P.gameImages.length) ? P.gameImages : C.deck.games }));
-  main.appendChild(hero);
+  // Hero: already in the HTML (so it paints instantly). Refresh its text from content.js and add the Steam Deck.
+  var hero = document.querySelector("#main .hero");
+  if (hero) {
+    var hh = hero.querySelector("h1"), hr = hero.querySelector(".role"), hl = hero.querySelector(".lead");
+    if (hh) hh.textContent = C.greeting; if (hr) hr.textContent = C.title; if (hl) hl.textContent = C.tagline;
+  } else {
+    hero = el("section", "hero"); var txt = el("div");
+    txt.appendChild(el("h1", "", C.greeting)); txt.appendChild(el("p", "role", C.title)); txt.appendChild(el("p", "lead", C.tagline));
+    hero.appendChild(txt); main.appendChild(hero);
+  }
+  if (C.deck) hero.appendChild(buildDeck({ alt: C.deck.alt, games: (P.gameImages && P.gameImages.length) ? P.gameImages : C.deck.games, shuffle: (P.shuffleGames !== undefined) ? P.shuffleGames : C.deck.shuffle, interval: P.slideSeconds ? P.slideSeconds * 1000 : C.deck.interval }));
 
   // What I do
   var wd = section("do", "What I Do", "What I Do");

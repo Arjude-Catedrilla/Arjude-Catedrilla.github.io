@@ -4,8 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'">
-  <title>Arjude Catedrilla | IT Assistant</title>
-  <meta name="description" content="Portfolio of Arjude Catedrilla: IT support, networking, and hardware.">
+  <title>Arjude Catedrilla | IT Professional</title>
+  <meta name="description" content="IT professional from Aklan, Philippines. Networking, IT support, hardware and CCTV, plus game guides and small projects.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="canonical" href="https://arjude-catedrilla.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Arjude Catedrilla">
+  <meta property="og:title" content="Arjude Catedrilla | IT Professional, Gamer">
+  <meta property="og:description" content="IT professional from Aklan, Philippines. Networking, IT support, hardware and CCTV, plus game guides and small projects.">
+  <meta property="og:url" content="https://arjude-catedrilla.github.io/">
+  <meta property="og:image" content="https://arjude-catedrilla.github.io/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Arjude Catedrilla, IT professional and gamer, next to a Steam Deck drawing">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Arjude Catedrilla | IT Professional, Gamer">
+  <meta name="twitter:description" content="IT professional from Aklan, Philippines. Networking, IT support, hardware and CCTV, plus game guides and small projects.">
+  <meta name="twitter:image" content="https://arjude-catedrilla.github.io/images/og-image.png">
+  <meta name="theme-color" content="#F4E4D2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14161b" media="(prefers-color-scheme: dark)">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Arjude Catedrilla","jobTitle":"IT Professional","url":"https://arjude-catedrilla.github.io/","sameAs":["https://www.linkedin.com/in/arjude-catedrilla"],"address":{"@type":"PostalAddress","addressRegion":"Aklan","addressCountry":"PH"}}</script>
+  <script src="boot.js"></script>
   <link rel="preload" href="fonts/ubuntu-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/ubuntu-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -15,7 +37,7 @@
   <header class="nav split">
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"></button>
     <nav aria-label="Main sections" id="navL"></nav>
-    <a class="brand" href="#top" id="brand"></a>
+    <a class="brand" href="#top" id="brand">Arjude</a>
     <nav aria-label="More sections" id="navR"></nav>
     <!-- From Uiverse.io by sabin-koju - https://uiverse.io/sabin-koju/spicy-robin-42
    MIT License, Copyright (c) sabin-koju (Sabin ) -->
@@ -26,7 +48,27 @@
     </div>
     <nav class="menu" id="menu" aria-label="Menu" hidden></nav>
   </header>
-  <main id="main"><div id="top"></div></main>
+  <main id="main">
+    <div id="top"></div>
+    <!-- First screen, written in the HTML so it shows instantly and is readable without JavaScript.
+         The script refreshes this text from content.js and adds the Steam Deck. -->
+    <section class="hero">
+      <div>
+        <h1>Hi, I’m Arjude</h1>
+        <p class="role">IT Professional, Gamer, Illustrated Fiction Lover</p>
+        <p class="lead">I look after networks, computers, and CCTV for work, and I game on my Steam Deck for fun.</p>
+      </div>
+    </section>
+    <noscript>
+      <section class="static-about">
+        <h2>About me</h2>
+        <p>Hello, Arjude C here! An IT enthusiast from the Philippines. I am a graduate of STI College with a degree in Information Technology.</p>
+        <p>Away from work, I’m usually on my Steam Deck, or browsing the web for the latest tech news.</p>
+        <p>See my corporate profile at <a href="https://www.linkedin.com/in/arjude-catedrilla" rel="noopener noreferrer">LinkedIn</a>.</p>
+        <p class="note">The rest of this site (services, field notes, contact) needs JavaScript turned on.</p>
+      </section>
+    </noscript>
+  </main>
   <footer><p id="foot"></p></footer>
   <script src="profile.js"></script>
   <script src="content.js"></script>

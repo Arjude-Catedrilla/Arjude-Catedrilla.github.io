@@ -10,6 +10,8 @@ const CONTENT = {
 
   // Steam Deck screen shows these, shuffled. Use 16:10 images (about 960x600), JPG or PNG.
   deck: {
+    interval: 5000,   // milliseconds on each image (stefan.ph's slider default is 7000)
+    shuffle: false,   // false = show the images in the order listed; true = shuffled each visit
     alt: "A handheld gaming console showing game art that changes every few seconds",
     games: [
       { src: "images/games/placeholder-1.jpg" },

@@ -26,13 +26,12 @@ h2{font-size:1.5rem;margin:0 0 24px}
 .d-body{fill:#1b1c1f;stroke:#f1f1f1;stroke-width:2}.d-glass{fill:#0c0d10;stroke:#f1f1f1;stroke-width:2}
 .d-line{fill:none;stroke:#f1f1f1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.d-faint{opacity:.5}
 .d-txt{fill:#f1f1f1;font:700 12px var(--sans)}.d-txt.d-dark{fill:#1a0d05}.d-acc{fill:var(--accent)}.d-hot{stroke:var(--accent);fill:var(--accent)}
-.slide{transform:translateX(-430px);transition:transform .9s cubic-bezier(.65,0,.35,1)}.slide.on{transform:none}.slide.out{transform:translateX(430px)}.slide.reset{transition:none}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .btn{display:inline-block;padding:10px 20px;border-radius:8px;border:1.5px solid var(--accent);color:var(--accent);text-decoration:none;font-weight:600}
 .btn.primary{background:var(--accent);color:var(--accent-ink)}
 #do h2,#do .intro{text-align:center}#do .intro{color:var(--muted);max-width:38em;margin:-8px auto 40px}
 .do{list-style:none;margin:0;padding:0;display:grid;gap:22px;grid-template-columns:repeat(4,minmax(0,1fr))}
-.do-item{text-align:center;padding:28px 18px 24px;border:3px solid transparent;border-radius:16px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background-color .18s ease}
+.do-item{text-align:center;padding:28px 18px 24px;border:3px solid transparent;border-radius:16px}
 .do-ico svg{width:64px;height:64px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:color .18s ease}
 .do-item h3{margin:14px 0 8px;font-size:1.2rem}.do-item p{margin:0;color:var(--muted);font-size:.95rem}
 .featured{border:1px solid var(--border);background:var(--surface);border-radius:10px;padding:24px;margin-bottom:24px}
@@ -48,7 +47,7 @@ dl.skills dt{font-weight:700}dl.skills dd{margin:0;color:var(--muted)}
 
 footer{padding-top:64px;padding-bottom:40px;color:var(--muted);font-size:.9rem}
 @media (max-width:720px){.hero{grid-template-columns:1fr}.hero figure{margin:0}.hero figure::before{inset:-60px -20px}dl.skills div{grid-template-columns:1fr;gap:2px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slide{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* Article pages */
 .article{max-width:760px;margin:0 auto;padding:40px 20px 24px}.article h1{font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.15;margin:8px 0 16px}
 .article h2{font-size:1.35rem;margin:44px 0 12px}.article .meta{color:var(--muted);font:.85rem var(--mono)}.article li{margin:4px 0}
@@ -169,7 +168,7 @@ section .intro{text-align:center;color:var(--muted);max-width:38em;margin:-8px a
    Adapted: classes prefixed "sw", green replaced by the site's orange accent, reduced-motion support added. */
 .sw{display:inline-flex;align-items:center}
 .sw .sw-input{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;box-shadow:inset 0 0 0 1px #c9c9c9;background-color:#dadada;width:3rem;min-width:3rem;padding:.125rem;border-radius:3rem;cursor:pointer;margin:0;transition:background-color .75s ease,box-shadow .35s ease-in}
-.sw .sw-input:before{position:relative;content:"";display:inline-block;border-radius:1rem;height:1.5rem;width:1.5rem;box-shadow:0 0 3px rgba(0,0,0,.32);background-color:#ffffff;border:1px solid rgba(0,0,0,0);transition:all .35s cubic-bezier(.175,.885,.32,1.175)}
+.sw .sw-input:before{position:relative;content:"";display:inline-block;border-radius:1rem;height:1.5rem;width:1.5rem;box-shadow:0 0 3px rgba(0,0,0,.32);background-color:#ffffff;border:1px solid rgba(0,0,0,0);transition:transform .35s cubic-bezier(.175,.885,.32,1.175),width .35s cubic-bezier(.175,.885,.32,1.175),margin-left .35s cubic-bezier(.175,.885,.32,1.175),box-shadow .35s cubic-bezier(.175,.885,.32,1.175)}
 .sw .sw-input:active:not(:disabled):before{width:1.75rem}
 .sw .sw-input:hover:not(:disabled){box-shadow:inset 0 0 0 1rem #c9c9c9}
 .sw .sw-input:focus{outline:none}
@@ -213,9 +212,6 @@ html{font-size:112.5%}
 
 /* Text motion, after stefan.ph: hero text eases in on first load; section titles scale in; tiles fade up in a stagger;
    the About photo slides in from the left and its text fades in. */
-@keyframes hero-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-.js .hero h1,.js .hero .role,.js .hero .lead,.js .hero figure{animation:hero-in .8s cubic-bezier(.2,.7,.2,1) both}
-.js .hero h1{animation-delay:.05s}.js .hero .role{animation-delay:.17s}.js .hero .lead{animation-delay:.29s}.js .hero figure{animation-delay:.42s}
 .js .sa{opacity:0;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .js .sa-scale{transform:scale(.8)}
 .js .sa-left{transform:translateX(-60px)}
@@ -224,6 +220,25 @@ html{font-size:112.5%}
 .js .sa.in{opacity:1;transform:none}
 .js .sa.d1{transition-delay:.12s}.js .sa.d2{transition-delay:.24s}.js .sa.d3{transition-delay:.36s}
 @media (prefers-reduced-motion:reduce){
-  .js .hero h1,.js .hero .role,.js .hero .lead,.js .hero figure{animation:none}
   .js .sa{opacity:1;transform:none;transition:none}
 }
+
+/* Steam Deck screen: images slide sideways as one strip (like the FlexSlider on stefan.ph: 0.6s, slow-out easing) */
+.track{transition:transform .6s cubic-bezier(.02,.01,.47,1)}
+.track.snap{transition:none}
+
+/* Shown only when JavaScript is off */
+.static-about{max-width:42em;margin:56px auto;text-align:center}.static-about h2{margin-bottom:16px}.static-about .note{color:var(--muted);font-size:.9rem}
+
+/* Hero: a comfortable height (not a full screen), and the greeting section pops in with a small spring.
+   It is visible from the first frame (it only grows from 88% to full size), so nothing waits to appear. */
+.hero{min-height:min(calc(100vh - 70px),560px);min-height:min(calc(100svh - 70px),560px);align-content:center;padding:24px 0}
+@keyframes hero-bounce{0%{transform:scale(.78)}38%{transform:scale(1.08)}60%{transform:scale(.97)}80%{transform:scale(1.02)}100%{transform:none}}
+@keyframes hero-bounce-soft{0%{transform:scale(.9)}38%{transform:scale(1.035)}60%{transform:scale(.99)}80%{transform:scale(1.01)}100%{transform:none}}
+.js .hero h1,.js .hero .role,.js .hero .lead{transform-origin:left center}
+.js .hero h1,.js .hero figure svg{animation:hero-bounce 1.1s ease-in-out both}
+.js .hero .role,.js .hero .lead{animation:hero-bounce-soft 1.1s ease-in-out both}
+.js .hero .role{animation-delay:.1s}.js .hero .lead{animation-delay:.2s}.js .hero figure svg{animation-delay:.3s}
+@keyframes hero-bounce-mid{0%{transform:scale(.84)}38%{transform:scale(1.05)}60%{transform:scale(.985)}80%{transform:scale(1.015)}100%{transform:none}}
+@media (max-width:720px){.js .hero h1,.js .hero figure svg{animation-name:hero-bounce-mid}}   /* on phones the greeting and Steam Deck fill the width, so they bounce a little less */
+@media (prefers-reduced-motion:reduce){.js .hero h1,.js .hero .role,.js .hero .lead,.js .hero figure svg{animation:none}}
